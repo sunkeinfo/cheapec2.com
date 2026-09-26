@@ -1,0 +1,519 @@
+﻿===== t3 (15%) =====
+<tr>
+<td class="inst">t3.nano</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">0.5 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0052">$0.0052</td>
+<td class="num our-price" data-h="0.0044">$0.0044</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.micro</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">1 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0104">$0.0104</td>
+<td class="num our-price" data-h="0.0088">$0.0088</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.small</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">2 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0208">$0.0208</td>
+<td class="num our-price" data-h="0.0177">$0.0177</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.medium</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">4 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0416">$0.0416</td>
+<td class="num our-price" data-h="0.0354">$0.0354</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">8 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.0832">$0.0832</td>
+<td class="num our-price" data-h="0.0707">$0.0707</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.1664">$0.1664</td>
+<td class="num our-price" data-h="0.1414">$0.1414</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t3.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.3328">$0.3328</td>
+<td class="num our-price" data-h="0.2829">$0.2829</td>
+<td class="num"><span class="sav sav--15">15% OFF</span></td>
+</tr>
+
+===== t4g (20%) =====
+<tr>
+<td class="inst">t4g.nano</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">0.5 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0042">$0.0042</td>
+<td class="num our-price" data-h="0.0034">$0.0034</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.micro</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">1 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0084">$0.0084</td>
+<td class="num our-price" data-h="0.0067">$0.0067</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.small</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">2 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0168">$0.0168</td>
+<td class="num our-price" data-h="0.0134">$0.0134</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.medium</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">4 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,085 Mbps</td>
+<td class="num od-price" data-od="0.0336">$0.0336</td>
+<td class="num our-price" data-h="0.0269">$0.0269</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">8 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.0672">$0.0672</td>
+<td class="num our-price" data-h="0.0538">$0.0538</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.1344">$0.1344</td>
+<td class="num our-price" data-h="0.1075">$0.1075</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.2688">$0.2688</td>
+<td class="num our-price" data-h="0.2150">$0.2150</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.4xlarge</td>
+<td class="num" data-sort="16">16 vCPU</td>
+<td class="num">64 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="0.5376">$0.5376</td>
+<td class="num our-price" data-h="0.4301">$0.4301</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.8xlarge</td>
+<td class="num" data-sort="32">32 vCPU</td>
+<td class="num">128 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="1.0752">$1.0752</td>
+<td class="num our-price" data-h="0.8602">$0.8602</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">t4g.16xlarge</td>
+<td class="num" data-sort="64">64 vCPU</td>
+<td class="num">256 GiB</td>
+<td class="num">Up to 5 Gbps</td>
+<td class="num">Up to 2,780 Mbps</td>
+<td class="num od-price" data-od="2.1504">$2.1504</td>
+<td class="num our-price" data-h="1.7203">$1.7203</td>
+<td class="num"><span class="sav sav--20">20% OFF</span></td>
+</tr>
+
+===== m5 (23%) =====
+<tr>
+<td class="inst">m5.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">8 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.096">$0.096</td>
+<td class="num our-price" data-h="0.0739">$0.0739</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.192">$0.192</td>
+<td class="num our-price" data-h="0.1478">$0.1478</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.384">$0.384</td>
+<td class="num our-price" data-h="0.2956">$0.2956</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.4xlarge</td>
+<td class="num" data-sort="16">16 vCPU</td>
+<td class="num">64 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.768">$0.768</td>
+<td class="num our-price" data-h="0.5914">$0.5914</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.8xlarge</td>
+<td class="num" data-sort="32">32 vCPU</td>
+<td class="num">128 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 6,800 Mbps</td>
+<td class="num od-price" data-od="1.536">$1.536</td>
+<td class="num our-price" data-h="1.1827">$1.1827</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.12xlarge</td>
+<td class="num" data-sort="48">48 vCPU</td>
+<td class="num">192 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 9,500 Mbps</td>
+<td class="num od-price" data-od="2.304">$2.304</td>
+<td class="num our-price" data-h="1.7741">$1.7741</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.16xlarge</td>
+<td class="num" data-sort="64">64 vCPU</td>
+<td class="num">256 GiB</td>
+<td class="num">Up to 20 Gbps</td>
+<td class="num">Up to 13,600 Mbps</td>
+<td class="num od-price" data-od="3.072">$3.072</td>
+<td class="num our-price" data-h="2.3654">$2.3654</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">m5.24xlarge</td>
+<td class="num" data-sort="96">96 vCPU</td>
+<td class="num">384 GiB</td>
+<td class="num">Up to 25 Gbps</td>
+<td class="num">Up to 19,000 Mbps</td>
+<td class="num od-price" data-od="4.608">$4.608</td>
+<td class="num our-price" data-h="3.5482">$3.5482</td>
+<td class="num"><span class="sav sav--23">23% OFF</span></td>
+</tr>
+
+===== c7g (25%) =====
+<tr>
+<td class="inst">c7g.medium</td>
+<td class="num" data-sort="1">1 vCPU</td>
+<td class="num">2 GiB</td>
+<td class="num">Up to 12.5 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="0.0363">$0.0363</td>
+<td class="num our-price" data-h="0.0272">$0.0272</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">4 GiB</td>
+<td class="num">Up to 12.5 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="0.0725">$0.0725</td>
+<td class="num our-price" data-h="0.0544">$0.0544</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">8 GiB</td>
+<td class="num">Up to 12.5 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="0.145">$0.145</td>
+<td class="num our-price" data-h="0.1088">$0.1088</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 15 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="0.29">$0.29</td>
+<td class="num our-price" data-h="0.2175">$0.2175</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.4xlarge</td>
+<td class="num" data-sort="16">16 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 15 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="0.58">$0.58</td>
+<td class="num our-price" data-h="0.4350">$0.4350</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.8xlarge</td>
+<td class="num" data-sort="32">32 vCPU</td>
+<td class="num">64 GiB</td>
+<td class="num">Up to 15 Gbps</td>
+<td class="num">Up to 10 Mbps</td>
+<td class="num od-price" data-od="1.16">$1.16</td>
+<td class="num our-price" data-h="0.8700">$0.8700</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.12xlarge</td>
+<td class="num" data-sort="48">48 vCPU</td>
+<td class="num">96 GiB</td>
+<td class="num">Up to 22.5 Gbps</td>
+<td class="num">Up to 15 Mbps</td>
+<td class="num od-price" data-od="1.74">$1.74</td>
+<td class="num our-price" data-h="1.3050">$1.3050</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c7g.16xlarge</td>
+<td class="num" data-sort="64">64 vCPU</td>
+<td class="num">128 GiB</td>
+<td class="num">Up to 30 Gbps</td>
+<td class="num">Up to 20 Mbps</td>
+<td class="num od-price" data-od="2.32">$2.32</td>
+<td class="num our-price" data-h="1.7400">$1.7400</td>
+<td class="num"><span class="sav sav--25">25% OFF</span></td>
+</tr>
+
+===== c6in (30%) =====
+<tr>
+<td class="inst">c6in.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">4 GiB</td>
+<td class="num">Up to 25 Gbps</td>
+<td class="num">Up to 25 Mbps</td>
+<td class="num od-price" data-od="0.1156">$0.1156</td>
+<td class="num our-price" data-h="0.0809">$0.0809</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">8 GiB</td>
+<td class="num">Up to 30 Gbps</td>
+<td class="num">Up to 25 Mbps</td>
+<td class="num od-price" data-od="0.2312">$0.2312</td>
+<td class="num our-price" data-h="0.1618">$0.1618</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 40 Gbps</td>
+<td class="num">Up to 25 Mbps</td>
+<td class="num od-price" data-od="0.4624">$0.4624</td>
+<td class="num our-price" data-h="0.3237">$0.3237</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.4xlarge</td>
+<td class="num" data-sort="16">16 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 50 Gbps</td>
+<td class="num">Up to 25 Mbps</td>
+<td class="num od-price" data-od="0.9248">$0.9248</td>
+<td class="num our-price" data-h="0.6473">$0.6473</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.8xlarge</td>
+<td class="num" data-sort="32">32 vCPU</td>
+<td class="num">64 GiB</td>
+<td class="num">Up to 50 Gbps</td>
+<td class="num">Up to 25 Mbps</td>
+<td class="num od-price" data-od="1.8496">$1.8496</td>
+<td class="num our-price" data-h="1.2947">$1.2947</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.12xlarge</td>
+<td class="num" data-sort="48">48 vCPU</td>
+<td class="num">96 GiB</td>
+<td class="num">Up to 75 Gbps</td>
+<td class="num">Up to 37.5 Mbps</td>
+<td class="num od-price" data-od="2.7744">$2.7744</td>
+<td class="num our-price" data-h="1.9421">$1.9421</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.16xlarge</td>
+<td class="num" data-sort="64">64 vCPU</td>
+<td class="num">128 GiB</td>
+<td class="num">Up to 100 Gbps</td>
+<td class="num">Up to 50 Mbps</td>
+<td class="num od-price" data-od="3.6992">$3.6992</td>
+<td class="num our-price" data-h="2.5894">$2.5894</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.24xlarge</td>
+<td class="num" data-sort="96">96 vCPU</td>
+<td class="num">192 GiB</td>
+<td class="num">Up to 150 Gbps</td>
+<td class="num">Up to 75 Mbps</td>
+<td class="num od-price" data-od="5.5488">$5.5488</td>
+<td class="num our-price" data-h="3.8842">$3.8842</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">c6in.32xlarge</td>
+<td class="num" data-sort="128">128 vCPU</td>
+<td class="num">256 GiB</td>
+<td class="num">Up to 200 Gbps</td>
+<td class="num">Up to 100 Mbps</td>
+<td class="num od-price" data-od="7.3984">$7.3984</td>
+<td class="num our-price" data-h="5.1789">$5.1789</td>
+<td class="num"><span class="sav sav--30">30% OFF</span></td>
+</tr>
+
+===== r5 (35%) =====
+<tr>
+<td class="inst">r5.large</td>
+<td class="num" data-sort="2">2 vCPU</td>
+<td class="num">16 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.126">$0.126</td>
+<td class="num our-price" data-h="0.0819">$0.0819</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.xlarge</td>
+<td class="num" data-sort="4">4 vCPU</td>
+<td class="num">32 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.252">$0.252</td>
+<td class="num our-price" data-h="0.1638">$0.1638</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.2xlarge</td>
+<td class="num" data-sort="8">8 vCPU</td>
+<td class="num">64 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="0.504">$0.504</td>
+<td class="num our-price" data-h="0.3276">$0.3276</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.4xlarge</td>
+<td class="num" data-sort="16">16 vCPU</td>
+<td class="num">128 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 4,750 Mbps</td>
+<td class="num od-price" data-od="1.008">$1.008</td>
+<td class="num our-price" data-h="0.6552">$0.6552</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.8xlarge</td>
+<td class="num" data-sort="32">32 vCPU</td>
+<td class="num">256 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 6,800 Mbps</td>
+<td class="num od-price" data-od="2.016">$2.016</td>
+<td class="num our-price" data-h="1.3104">$1.3104</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.12xlarge</td>
+<td class="num" data-sort="48">48 vCPU</td>
+<td class="num">384 GiB</td>
+<td class="num">Up to 10 Gbps</td>
+<td class="num">Up to 9,500 Mbps</td>
+<td class="num od-price" data-od="3.024">$3.024</td>
+<td class="num our-price" data-h="1.9656">$1.9656</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.16xlarge</td>
+<td class="num" data-sort="64">64 vCPU</td>
+<td class="num">512 GiB</td>
+<td class="num">Up to 20 Gbps</td>
+<td class="num">Up to 13,600 Mbps</td>
+<td class="num od-price" data-od="4.032">$4.032</td>
+<td class="num our-price" data-h="2.6208">$2.6208</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+<tr>
+<td class="inst">r5.24xlarge</td>
+<td class="num" data-sort="96">96 vCPU</td>
+<td class="num">768 GiB</td>
+<td class="num">Up to 25 Gbps</td>
+<td class="num">Up to 19,000 Mbps</td>
+<td class="num od-price" data-od="6.048">$6.048</td>
+<td class="num our-price" data-h="3.9312">$3.9312</td>
+<td class="num"><span class="sav sav--35">35% OFF</span></td>
+</tr>
+
+----- flagship sanity -----
+t3.xlarge od: 0.1664 expect 0.1664 our: 0.1414 expect 0.1414 OK
+t4g.2xlarge od: 0.2688 expect 0.2688 our: 0.2150 expect 0.215 MISMATCH
+m5.2xlarge od: 0.384 expect 0.384 our: 0.2957 expect 0.2956 MISMATCH
+c7g.4xlarge od: 0.58 expect 0.58 our: 0.4350 expect 0.435 MISMATCH
+c6in.4xlarge od: 0.9248 expect 0.9248 our: 0.6474 expect 0.6473 MISMATCH
+r5.8xlarge od: 2.016 expect 2.016 our: 1.3104 expect 1.3104 OK

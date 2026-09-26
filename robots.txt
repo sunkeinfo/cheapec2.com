@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Keep search engines out of build artifacts
+Disallow: /_build/
+
+Sitemap: https://cheapec2.com/sitemap.xml
