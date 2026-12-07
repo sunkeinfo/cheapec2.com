@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>服务器工具与脚本部署指南</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        /* ===== 修复核心：始终固定滚动条占位，彻底消除切换长短内容时的左右位移 ===== */
+        html {
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
@@ -13,19 +21,97 @@
             margin: 0;
             padding: 20px;
         }
+        /* ===== 左右两栏主容器 ===== */
         .container {
-            max-width: 960px; /* 增加了最大宽度 */
+            width: 100%;
+            max-width: 1280px;
             margin: 0 auto;
             background-color: #ffffff;
-            padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            min-height: calc(100vh - 40px);
+            overflow: hidden;
         }
+
+        /* ===== 左侧菜单列 ===== */
+        .sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background-color: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 40px);
+            position: sticky;
+            top: 20px;
+        }
+        .sidebar-header {
+            padding: 18px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a2a45;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #eef2f5;
+        }
+        .header-columns {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+        .header-columns::-webkit-scrollbar {
+            width: 6px;
+        }
+        .header-columns::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+        .header-column {
+            padding: 11px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            color: #333;
+            font-size: 14px;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+        }
+        .header-column:hover {
+            background-color: #d4dae0;
+        }
+        .header-column.active {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            border-left-color: #1a2a45;
+        }
+
+        /* ===== 右侧内容页面 ===== */
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            min-width: 0;
+            max-width: 100%;
+        }
+        .script-content {
+            display: none;
+        }
+        .script-content.active {
+            display: block;
+        }
+
+        /* ===== 原有内容排版与代码块样式 ===== */
         h1, h2, h3 {
             color: #1a2a45;
             border-bottom: 2px solid #eef2f5;
             padding-bottom: 10px;
-            margin-top: 30px;
+            margin-top: 0;
+        }
+        h4, h5 {
+            color: #1a2a45;
+            margin-top: 24px;
+            margin-bottom: 10px;
         }
         p {
             color: #555;
@@ -39,14 +125,17 @@
             color: #3d3d3d;
         }
         pre {
-            background-color: #2c3e50; /* 恢复代码块背景色 */
+            background-color: #2c3e50;
             color: #ecf0f1;
             padding: 15px;
-            padding-top: 45px; /* 为按钮留出空间 */
+            padding-top: 45px;
             border-radius: 5px;
             overflow-x: auto;
             white-space: pre-wrap;
-            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            margin: 0;
+            max-width: 100%;
         }
         pre code {
             background-color: transparent;
@@ -58,6 +147,7 @@
             position: relative;
             margin-top: 1em;
             margin-bottom: 1em;
+            max-width: 100%;
         }
         .copy-btn {
             position: absolute;
@@ -82,34 +172,31 @@
         .copy-btn:active {
             background-color: #2c3e50;
         }
-        /* 为特定按钮添加的明黄色样式 */
         .copy-btn-highlight {
-            background-color: #FFEB3B; /* 明黄色 */
-            color: #333; /* 深色文字以保证可读性 */
+            background-color: #FFEB3B;
+            color: #333;
         }
         .copy-btn-highlight:hover {
-            background-color: #FBC02D; /* 鼠标悬停时颜色加深 */
+            background-color: #FBC02D;
         }
-        /* ===== 新增的绿色按钮样式 ===== */
         .copy-btn-green {
-            background-color: #2ecc71; /* 绿色 */
+            background-color: #2ecc71;
             color: white;
         }
         .copy-btn-green:hover {
-            background-color: #27ae60; /* 鼠标悬停时颜色加深 */
+            background-color: #27ae60;
         }
-        /* ===== 新增的红色按钮样式 ===== */
         .copy-btn-red {
-            background-color: #e74c3c; /* 鲜红色 */
+            background-color: #e74c3c;
             color: white;
         }
         .copy-btn-red:hover {
-            background-color: #c0392b; /* 鼠标悬停时颜色加深 */
+            background-color: #c0392b;
         }
-        /* ============================ */
         a {
             color: #3498db;
             text-decoration: none;
+            word-break: break-all;
         }
         a:hover {
             text-decoration: underline;
@@ -128,150 +215,84 @@
         }
         /* ===== 紫色文本样式 ===== */
         .purple-text-code {
-            color: #8e44ad; /* 紫色 */
-            background-color: #f9f6ff; /* 淡紫色背景 */
+            color: #8e44ad;
+            background-color: #f9f6ff;
             padding: 15px;
             border-left: 4px solid #8e44ad;
             border-radius: 4px;
             white-space: pre-wrap;
-            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: anywhere;
             font-family: "Courier New", Courier, monospace;
             font-size: 0.85em;
             line-height: 1.5;
             margin-top: 1em;
             margin-bottom: 1em;
-        }
-        /* ============================ */
-
-        /* ===== 导航栏样式 ===== */
-        .navbar {
-            padding: 0;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .navbar h2 {
-            display: none; /* 隐藏“目录”标题 */
-        }
-        .nav-links {
-            margin-top: 0;
-        }
-        .nav-links a {
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            transition: color 0.3s;
-            cursor: pointer;
-            display: inline-block;
-            color: #3498db;
-        }
-        .nav-links a:hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
-        /* ===== 头部标题列的样式 ===== */
-        .header-columns {
-            display: flex;
-            flex-wrap: wrap; /* 允许换行 */
-            justify-content: center;
-            padding: 10px 0;
-            background-color: #eef2f5;
-            border-radius: 0 0 8px 8px; /* 仅保留底部圆角 */
-            margin-top: 10px; /* 调整与上方内容的间距 */
-            
-            /* --- 强制两行显示的关键 CSS --- */
-            height: auto; /* 改为自动高度以适应更多行 */
-            overflow: visible; /* 显示所有内容 */
-            /* --- 结束关键 CSS --- */
-        }
-        .header-column {
-            flex: 1 1 calc(100% / 7 - 20px); /*  100%/7 加上一些负margin来控制间距 */
-            min-width: 110px; /* 稍微减小最小宽度，以便在两行内容纳更多 */
-            max-width: 200px; /* 限制最大宽度 */
-            text-align: center;
-            padding: 10px 5px;
-            box-sizing: border-box;
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
-            border-right: 1px solid #ccc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 10px; /* 增加底部间距，便于两行区分 */
-        }
-        .header-column:last-child {
-            border-right: none;
-        }
-        /* 移除最后一行最后一个元素的右边框 */
-        .header-columns .header-column:nth-last-child(-n+7) { 
-             border-right: none;
+            max-width: 100%;
         }
 
-        .header-column:hover {
-            background-color: #d4dae0;
-        }
-        .header-column.active {
-            background-color: #3498db;
-            color: white;
-        }
-        /* ===== 内容区样式 ===== */
-        .script-content { /* 统一内容区的样式 */
-            display: none; /* 默认隐藏所有内容 */
-            padding-top: 0; /* 减小顶部内边距 */
-            border-top: none; /* 移除顶部边框 */
-            margin-top: 10px; /* 减小顶部外边距，使上下栏更接近 */
-        }
-        .script-content.active {
-            display: block; /* 显示选中的内容 */
+        /* ===== 移动端响应式适配 ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                max-height: 260px;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .main-content {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <div class="navbar">
-            <div class="nav-links">
-                <!-- 导航链接已移除 -->
+        <!-- 左侧：菜单列 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">脚本与工具目录</div>
+            <div class="header-columns">
+                <div class="header-column" data-target="aws-contact-update">AWS 联系地址</div>
+                <div class="header-column" data-target="aws-tax-au">AWS 税务 (AU)</div>
+                <div class="header-column" data-target="aws-iam">AWS IAM 用户</div>
+                <div class="header-column" data-target="windows-init-powershell">Windows 初始化</div>
+                <div class="header-column" data-target="ubuntu-debian-config">root开机</div>
+                <div class="header-column" data-target="wireguard">WireGuard</div>
+                <div class="header-column" data-target="hysteria2">Hysteria2</div>
+                <div class="header-column" data-target="x-ui">X-ui 面板</div>
+                <div class="header-column" data-target="anytls-shadowtls">AnyTLS + ShadowTLS</div>
+                <div class="header-column" data-target="aws-lightsail-nv-new-ubuntu-socks5-8888-all-open">AWS EC2 NV 区域</div>
+                <div class="header-column" data-target="aws-org-switch-role">AWS Switch Role</div>
+                <div class="header-column" data-target="aws-ec2-quota">AWS EC2 配额</div>
+                <div class="header-column" data-target="aws-lightsail-firewall">Lightsail 防火墙</div>
+                <div class="header-column" data-target="aws-tax-nepal">AWS 税务 (NP)</div>
+                <div class="header-column" data-target="aws-ec2-ip-refresh">AWS EC2 IP 刷新</div>
+                <div class="header-column" data-target="aws-iam-opus">AWS IAM Opus</div>
+                <div class="header-column" data-target="docker-newapi-backup">DB备份</div>
+                <div class="header-column" data-target="ec2-quota-monitor">配额监控</div>
+                <div class="header-column" data-target="socks5">Socks5 代理</div>
+                <div class="header-column" data-target="iptables">iptables 转发</div>
+                <div class="header-column" data-target="aws-org">AWS Org 账户</div>
             </div>
-        </div>
+        </aside>
 
-        <!-- 上栏：标题列表 (强制两行显示) -->
-        <div class="header-columns">
-            <!-- 调整顺序，并将指定项放在前面 -->
-            <div class="header-column" data-target="aws-contact-update">AWS 联系地址</div>
-            <div class="header-column" data-target="aws-tax-au">AWS 税务 (AU)</div>
-            <div class="header-column" data-target="aws-iam">AWS IAM 用户</div>
-            <div class="header-column" data-target="aws-iam-opus">AWS IAM Opus</div>
-            
-            <div class="header-column" data-target="ubuntu-debian-config">root开机</div>
-            <div class="header-column" data-target="wireguard">WireGuard</div>
-            <div class="header-column" data-target="hysteria2">Hysteria2</div>
-            <div class="header-column" data-target="socks5">Socks5 代理</div>
-            <div class="header-column" data-target="x-ui">X-ui 面板</div>
-            <div class="header-column" data-target="iptables">iptables 转发</div>
-            <div class="header-column" data-target="aws-lightsail-nv-new-ubuntu-socks5-8888-all-open">AWS EC2 NV 区域</div>
-            <div class="header-column" data-target="aws-org">AWS Org 账户</div>
-            <div class="header-column" data-target="aws-org-switch-role">AWS Switch Role</div>
-            <div class="header-column" data-target="aws-ec2-quota">AWS EC2 配额</div>
-            <div class="header-column" data-target="aws-lightsail-firewall">Lightsail 防火墙</div>
-            <div class="header-column" data-target="aws-tax-nepal">AWS 税务 (NP)</div>
-            <div class="header-column" data-target="aws-ec2-ip-refresh">AWS EC2 IP 刷新</div>
-            <!-- 新增 Powershell 初始化脚本项目 -->
-            <div class="header-column" data-target="windows-init-powershell">Windows 初始化</div>
-            <!-- Docker newapi 数据库导出 -->
-            <div class="header-column" data-target="docker-newapi-backup">DB备份</div>
-            <!-- EC2 配额监控软件 -->
-            <div class="header-column" data-target="ec2-quota-monitor">配额监控</div>
-        </div>
-
-        <!-- 下栏：内容展示区 -->
-        <!-- 所有脚本内容现在都直接放在 .container 下，由 JS 控制显示/隐藏 -->
-        <div id="ubuntu-debian-config" class="script-content">
-            <h3>EC2开机直接修改ROOT密码登录，取消密钥</h3>
-            <p>适用于 Ubuntu 22.04+ 和 Debian 镜像，一键配置ROOT密码登录，无需密钥文件。</p>
-            <p><strong>默认密码：</strong> Root: <code>Password123@</code> | system-user: <code>Pass123@</code></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>#!/bin/bash
+        <!-- 右侧：内容展示区 -->
+        <main class="main-content">
+            <div id="ubuntu-debian-config" class="script-content">
+                <h3>EC2开机直接修改ROOT密码登录，取消密钥</h3>
+                <p>适用于 Ubuntu 22.04+ 和 Debian 镜像，一键配置ROOT密码登录，无需密钥文件。</p>
+                <p><strong>默认密码：</strong> Root: <code>Password123@</code> | system-user: <code>Pass123@</code></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>#!/bin/bash
 
 # ==========================================
 # 参数设置
@@ -329,76 +350,76 @@ fi
 systemctl restart ssh || systemctl restart sshd
 
 echo "Config Complete: Root and $NEW_USER are ready."</code></pre>
+                </div>
+                <p><strong>使用说明：</strong>配置完成后可直接使用ROOT或system-user账户通过SSH密码登录，无需密钥文件。</p>
             </div>
-            <p><strong>使用说明：</strong>配置完成后可直接使用ROOT或system-user账户通过SSH密码登录，无需密钥文件。</p>
-        </div>
 
-        <div id="wireguard" class="script-content">
-            <h3>Ubuntu 24 下快速安装 WireGuard 服务器</h3>
-            <p>WireGuard 是一个现代、快速、安全的 VPN 协议，具有极简的代码库和出色的性能。此脚本可在 Ubuntu 24 系统上快速部署 WireGuard 服务器。</p>
-            <p><strong>适用系统：</strong> Ubuntu 24</p>
-            <p style="color: #c0392b;"><strong>⚠️ 重要提示：</strong>必须使用 EC2 的 <strong>t3.micro</strong> 实例类型。如果使用 t2.micro，由于网卡名称不同，脚本将无法正常工作，需要额外手动调整配置，比较麻烦。</p>
-            <p><strong>安装命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -O https://hosting.sunke.info/wireguard-install/wireguard-install.sh
+            <div id="wireguard" class="script-content">
+                <h3>Ubuntu 24 下快速安装 WireGuard 服务器</h3>
+                <p>WireGuard 是一个现代、快速、安全的 VPN 协议，具有极简的代码库和出色的性能。此脚本可在 Ubuntu 24 系统上快速部署 WireGuard 服务器。</p>
+                <p><strong>适用系统：</strong> Ubuntu 24</p>
+                <p style="color: #c0392b;"><strong>⚠️ 重要提示：</strong>必须使用 EC2 的 <strong>t3.micro</strong> 实例类型。如果使用 t2.micro，由于网卡名称不同，脚本将无法正常工作，需要额外手动调整配置，比较麻烦。</p>
+                <p><strong>安装命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -O https://hosting.sunke.info/wireguard-install/wireguard-install.sh
 chmod +x wireguard-install.sh
 ./wireguard-install.sh</code></pre>
+                </div>
+                <p><strong>介绍说明：</strong>整个安装流程现在完全无需人工干预：自动检测配置 → 安装 WireGuard → 生成 test 客户端 → 下载远程 wg0.conf 替换 → 重启服务。</p>
+                <p><strong>使用方法：</strong>这里是下载 sample 客户端文件，把 IP 地址和名字改成你的服务器 IP 就可以用啦</p>
+                <p><a href="https://hosting.sunke.info/wireguard-install/ens5-wireguard-t3micro/ali.elhaji-Mumbai-wg0-client-user1.conf.mywireguard.com.conf" target="_blank">https://hosting.sunke.info/wireguard-install/ens5-wireguard-t3micro/ali.elhaji-Mumbai-wg0-client-user1.conf.mywireguard.com.conf</a></p>
             </div>
-            <p><strong>介绍说明：</strong>整个安装流程现在完全无需人工干预：自动检测配置 → 安装 WireGuard → 生成 test 客户端 → 下载远程 wg0.conf 替换 → 重启服务。</p>
-            <p><strong>使用方法：</strong>这里是下载 sample 客户端文件，把 IP 地址和名字改成你的服务器 IP 就可以用啦</p>
-            <p><a href="https://hosting.sunke.info/wireguard-install/ens5-wireguard-t3micro/ali.elhaji-Mumbai-wg0-client-user1.conf.mywireguard.com.conf" target="_blank">https://hosting.sunke.info/wireguard-install/ens5-wireguard-t3micro/ali.elhaji-Mumbai-wg0-client-user1.conf.mywireguard.com.conf</a></p>
-        </div>
 
-        <div id="hysteria2" class="script-content">
-            <h3>Hysteria2 一键安装脚本</h3>
-            <p>Hysteria2 是一个功能强大、速度极快且抗审查的代理工具。它利用定制的 QUIC 协议，在不稳定的网络环境下也能提供卓越的性能，并伪装成标准的 HTTP/3 流量，使其难以被检测和屏蔽。</p>
-            <p><strong>适用系统：</strong> Debian (x86)</p>
-            <p><strong>安装命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>wget -N --no-check-certificate https://raw.githubusercontent.com/flame1ce/hysteria2-install/main/hysteria2-install-main/hy2/hysteria.sh && bash hysteria.sh</code></pre>
+            <div id="hysteria2" class="script-content">
+                <h3>Hysteria2 一键安装脚本</h3>
+                <p>Hysteria2 是一个功能强大、速度极快且抗审查的代理工具。它利用定制的 QUIC 协议，在不稳定的网络环境下也能提供卓越的性能，并伪装成标准的 HTTP/3 流量，使其难以被检测和屏蔽。</p>
+                <p><strong>适用系统：</strong> Debian (x86)</p>
+                <p><strong>安装命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>wget -N --no-check-certificate https://raw.githubusercontent.com/flame1ce/hysteria2-install/main/hysteria2-install-main/hy2/hysteria.sh && bash hysteria.sh</code></pre>
+                </div>
+                <p><strong>Windows 客户端：</strong></p>
+                <p>推荐使用 Nekoray 作为 Windows 平台的客户端。</p>
+                <ul>
+                    <li><strong>Nekoray 下载地址：</strong> <a href="https://github.com/MatsuriDayo/nekoray/releases/tag/3.26" target="_blank">https://github.com/MatsuriDayo/nekoray/releases/tag/3.26</a></li>
+                </ul>
             </div>
-            <p><strong>Windows 客户端：</strong></p>
-            <p>推荐使用 Nekoray 作为 Windows 平台的客户端。</p>
-            <ul>
-                <li><strong>Nekoray 下载地址：</strong> <a href="https://github.com/MatsuriDayo/nekoray/releases/tag/3.26" target="_blank">https://github.com/MatsuriDayo/nekoray/releases/tag/3.26</a></li>
-            </ul>
-        </div>
 
-        <div id="socks5" class="script-content">
-            <h3>Socks5 代理安全部署脚本</h3>
-            <p>此脚本可安全地部署并配置 Socks5 代理服务。使用 Python 实现的轻量级 SOCKS5 服务器，无后门、无恶意代码。</p>
-            
-            <p><strong>⚠️ 重要提示：</strong>如果您之前运行过恶意的 ss5.sh 脚本，请先执行清理脚本。</p>
-            
-            <h4>第一步：清理恶意文件（如果之前运行过恶意脚本）</h4>
-            <p>下载并执行清理脚本，删除恶意文件和进程：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-red">复制代码</button>
-                <pre><code>curl -sL https://hosting.sunke.info/files/cleanup.sh | sudo bash</code></pre>
-            </div>
-            
-            <h4>第二步：安装安全的 Socks5 服务器</h4>
-            <p>执行安全的 SOCKS5 安装脚本：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-green">复制代码</button>
-                <pre><code>curl -sL https://hosting.sunke.info/files/socks5_safe.sh | sudo bash</code></pre>
-            </div>
-            
-            <p><strong>默认配置：</strong></p>
-            <ul>
-                <li><strong>端口：</strong> <code>8888</code></li>
-                <li><strong>用户名：</strong> <code>8888</code></li>
-                <li><strong>密码：</strong> <code>8888</code></li>
-                <li><strong>协议：</strong> SOCKS5 with Username/Password Authentication</li>
-            </ul>
-            
-            <h4>验证安装</h4>
-            <p>安装完成后，可使用以下命令验证：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code># 检查服务状态
+            <div id="socks5" class="script-content">
+                <h3>Socks5 代理安全部署脚本</h3>
+                <p>此脚本可安全地部署并配置 Socks5 代理服务。使用 Python 实现的轻量级 SOCKS5 服务器，无后门、无恶意代码。</p>
+                
+                <p><strong>⚠️ 重要提示：</strong>如果您之前运行过恶意的 ss5.sh 脚本，请先执行清理脚本。</p>
+                
+                <h4>第一步：清理恶意文件（如果之前运行过恶意脚本）</h4>
+                <p>下载并执行清理脚本，删除恶意文件和进程：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-red">复制代码</button>
+                    <pre><code>curl -sL https://hosting.sunke.info/files/cleanup.sh | sudo bash</code></pre>
+                </div>
+                
+                <h4>第二步：安装安全的 Socks5 服务器</h4>
+                <p>执行安全的 SOCKS5 安装脚本：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-green">复制代码</button>
+                    <pre><code>curl -sL https://hosting.sunke.info/files/socks5_safe.sh | sudo bash</code></pre>
+                </div>
+                
+                <p><strong>默认配置：</strong></p>
+                <ul>
+                    <li><strong>端口：</strong> <code>8888</code></li>
+                    <li><strong>用户名：</strong> <code>8888</code></li>
+                    <li><strong>密码：</strong> <code>8888</code></li>
+                    <li><strong>协议：</strong> SOCKS5 with Username/Password Authentication</li>
+                </ul>
+                
+                <h4>验证安装</h4>
+                <p>安装完成后，可使用以下命令验证：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code># 检查服务状态
 systemctl status socks5
 
 # 检查端口监听
@@ -409,12 +430,12 @@ curl -x socks5://8888:8888@127.0.0.1:8888 http://ipinfo.io
 
 # 查看日志
 tail -f /var/log/socks5/socks5.log</code></pre>
-            </div>
-            
-            <h4>管理命令</h4>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code># 启动服务
+                </div>
+                
+                <h4>管理命令</h4>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code># 启动服务
 sudo systemctl start socks5
 
 # 停止服务
@@ -435,175 +456,207 @@ sudo nano /etc/systemd/system/socks5.service
 # 修改后重新加载并重启
 sudo systemctl daemon-reload
 sudo systemctl restart socks5</code></pre>
+                </div>
+                
+                <p><strong>安全特性：</strong></p>
+                <ul>
+                    <li>✅ 使用 Python 实现的 SOCKS5 服务器</li>
+                    <li>✅ 无需编译，快速部署</li>
+                    <li>✅ 用户名/密码认证方式</li>
+                    <li>✅ 详细的日志记录</li>
+                    <li>✅ 开机自启配置</li>
+                    <li>✅ 完全自动化部署，无需用户交互</li>
+                    <li>✅ 支持 Ubuntu 24 及所有 Debian/Ubuntu 版本</li>
+                    <li>✅ 无任何后门或恶意代码</li>
+                </ul>
             </div>
-            
-            <p><strong>安全特性：</strong></p>
-            <ul>
-                <li>✅ 使用 Python 实现的 SOCKS5 服务器</li>
-                <li>✅ 无需编译，快速部署</li>
-                <li>✅ 用户名/密码认证方式</li>
-                <li>✅ 详细的日志记录</li>
-                <li>✅ 开机自启配置</li>
-                <li>✅ 完全自动化部署，无需用户交互</li>
-                <li>✅ 支持 Ubuntu 24 及所有 Debian/Ubuntu 版本</li>
-                <li>✅ 无任何后门或恶意代码</li>
-            </ul>
-        </div>
 
-        <div id="x-ui" class="script-content">
-            <h3>X-ui 面板一键部署脚本</h3>
-            <p>X-ui 是一个支持多协议、多用户的 Xray 图形化管理面板，方便用户进行可视化操作。</p>
-            <p><strong>安装命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>#!/bin/bash
+            <div id="x-ui" class="script-content">
+                <h3>X-ui 面板一键部署脚本</h3>
+                <p>X-ui 是一个支持多协议、多用户的 Xray 图形化管理面板，方便用户进行可视化操作。</p>
+                <p><strong>安装命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>#!/bin/bash
 bash &lt;(curl -Ls https://hosting.sunke.info/files/3x-ui-install.sh)</code></pre>
+                </div>
+                <p><strong>默认登录信息：</strong></p>
+                <ul>
+                    <li><strong>用户名：</strong> <code>admin</code></li>
+                    <li><strong>密码：</strong> <code>admin123</code></li>
+                    <li><strong>端口：</strong> <code>65432</code></li>
+                </ul>
             </div>
-            <p><strong>默认登录信息：</strong></p>
-            <ul>
-                <li><strong>用户名：</strong> <code>admin</code></li>
-                <li><strong>密码：</strong> <code>admin123</code></li>
-                <li><strong>端口：</strong> <code>65432</code></li>
-            </ul>
-        </div>
 
-        <div id="iptables" class="script-content">
-            <h3>iptables 端口转发脚本</h3>
-            <p>这是一个利用 iptables 设置端口转发的便捷脚本，适用于需要进行流量转发的场景。当域名解析的地址发生变化时，它可以自动更新流量转发规则，特别适合 DDNS 域名。</p>
-            <p><strong>安装与使用：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/arloor/iptablesUtils/master/natcfg.sh)</code></pre>
-            </div>
-        </div>
+            <div id="anytls-shadowtls" class="script-content">
+                <h3>安装 AnyTLS 脚本 + ShadowTLS-v3 部署（适合新手）</h3>
 
-        <div id="aws-lightsail-nv-new-ubuntu-socks5-8888-all-open" class="script-content">
-            <h3>AWS EC2 NV 区域：创建实例</h3>
-            
-            <h4>1. 创建 Nano Ubuntu 机器并配置 Socks5</h4>
-            <p>此脚本可在 AWS EC2 的 <code>us-east-1</code> (NV 区域) 区域创建一个 <code>nano</code> 类型的 Ubuntu 机器，并自动配置 Socks5 代理（端口 <code>8888</code>，账号/密码均为 <code>8888</code>），同时开放该实例的所有端口。完成后会列出新实例的 IP 地址。</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/create_ec2_instance_nv_new_ubuntu_socks5_8888_all_open_list.sh | bash</code></pre>
-            </div>
-            
-            <h4>2. 创建 t2.micro Ubuntu 机器并配置 3x-ui</h4>
-            <p>此脚本可在 AWS EC2 的 <code>us-east-1</code> (NV 区域) 区域创建一个 <code>t2.micro</code> 类型的 Ubuntu 机器，并自动配置 3x-ui 面板，同时开放该实例的所有端口。完成后会列出新实例的 IP 地址。</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/create_ec2_instance_nv_t2micro_ubuntu_3xui_all_open_list.sh | bash</code></pre>
-            </div>
-        </div>
+                <h4>客户端下载 (v2rayN)</h4>
+                <ul>
+                    <li><strong>Windows 64位直接下载：</strong> <a href="https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip" target="_blank">https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip</a></li>
+                    <li><strong>GitHub 发布页：</strong> <a href="https://github.com/2dust/v2rayN/releases/tag/7.25.6" target="_blank">https://github.com/2dust/v2rayN/releases/tag/7.25.6</a></li>
+                </ul>
 
-        <div id="aws-org" class="script-content">
-            <h3>AWS Organizations - 创建新账户</h3>
-            <p>此脚本用于在您的 AWS Organization 中创建一个全新的子账户。</p>
-            <p><strong>使用方法：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -sL https://hosting.sunke.info/awsorgcreateuser.sh | bash -s -- &lt;邮箱地址&gt;</code></pre>
-            </div>
-            <p><strong>示例：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -sL https://hosting.sunke.info/awsorgcreateuser.sh | bash -s -- xx@xx.xx</code></pre>
-            </div>
-        </div>
+                <h4>一、SS2022 + ShadowTLS-v3 部署教程（适合新手）</h4>
+                <p>执行下方一键代码：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-green">复制代码</button>
+                    <pre><code>wget -O ShadowTLS_Manager.sh –no-check-certificate https://raw.githubusercontent.com/Kismet0123/ShadowTLS-Manager/refs/heads/main/ShadowTLS_Manager.sh && chmod +x ShadowTLS_Manager.sh && ./ShadowTLS_Manager.sh</code></pre>
+                </div>
+                <p><strong>操作提示：</strong>运行后输入数字 <code>1</code>（安装 Shadow-TLS）。</p>
 
-        <div id="aws-org-switch-role" class="script-content">
-            <h3>从管理账户切换角色</h3>
-            <p>AWS Organizations 会在新创建的成员账户中自动创建一个名为 <code>OrganizationAccountAccessRole</code> 的 IAM 角色。这个角色拥有对该成员账户的完全管理权限。您可以通过管理账户中拥有相应权限的 IAM 用户来代入（Switch Role）这个角色，从而访问新账户。</p>
-            <p><strong>操作步骤：</strong></p>
-            <ol>
-                <li>以 IAM 用户的身份登录您的 AWS 管理账户（主账户）。<strong>请注意，您不能使用根用户身份来切换角色。</strong></li>
-                <li>确保您登录的 IAM 用户拥有代入角色的权限 (<code>sts:AssumeRole</code>)。</li>
-                <li>在 AWS 管理控制台的右上角，点击您的用户名，然后在下拉菜单中选择“切换角色”（Switch Role）。</li>
-                <li>在切换角色的页面，填写以下信息：
-                    <ul>
-                        <li><strong>账户（Account）:</strong> 输入您新创建的成员账户的 12 位 ID。</li>
-                        <li><strong>角色（Role）:</strong> 输入 <code>OrganizationAccountAccessRole</code>。如果您在创建账户时自定义了角色名称，请输入您自定义的名称。</li>
-                        <li><strong>显示名称（Display Name）:</strong> 输入一个方便您识别的名称，它会显示在控制台的右上角。</li>
-                    </ul>
-                </li>
-                <li>点击“切换角色”（Switch Role）。</li>
-                <li>成功后，您将被重定向到新成员账户的控制台。</li>
-            </ol>
-        </div>
+                <h4>二、一键安装 AnyTLS 脚本</h4>
+                <p>这是一个 AnyTLS 一键安装脚本，兼容 <code>arm64</code> 和 <code>amd64</code> 系统架构。</p>
+                <p><strong>安装方法：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>bash &lt;(curl -Lso- https://raw.githubusercontent.com/GeorgianaBlake/AnyTLS/refs/heads/main/enter.sh)</code></pre>
+                </div>
 
-        <div id="aws-ec2-quota" class="script-content">
-            <h3>AWS CLI - 检查 EC2 vCPU 配额</h3>
-            <p>此脚本用于快速查询您 AWS 账户中 <strong>us-east-1</strong> 区域的“按需标准实例”的 vCPU 配额。它会直接返回一个易于阅读的结果。</p>
-            <p><strong>执行命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/ec2quotas.sh | bash</code></pre>
+                <h4>注意事项</h4>
+                <ul>
+                    <li>请确保服务器防火墙或云厂商安全组已放行对应配置端口。</li>
+                    <li>客户端请使用 <code>v2rayN v7.25.6</code> 及以上版本以获得完整的协议支持。</li>
+                </ul>
             </div>
-        </div>
 
-        <div id="aws-lightsail-firewall" class="script-content">
-            <h3>AWS CLI - 开放所有 Lightsail 实例端口</h3>
-            <p>此脚本会自动查找您账户中所有的 Lightsail 实例，并将其防火墙规则修改为对所有 IPv4 和 IPv6 地址开放全部 TCP 和 UDP 端口（0-65535）。</p>
-            <p style="color: #c0392b;"><strong><span style="font-size: 1.1em;">⚠️ 重要安全警告：</span></strong>执行此脚本会移除所有现有的防火墙规则，并将您的所有 Lightsail 实例完全暴露在公共互联网上，这存在极大的安全风险。请仅在您完全了解并接受相关风险的情况下使用。</p>
-            <p><strong>执行命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/lightsailportopen.sh | bash</code></pre>
+            <div id="iptables" class="script-content">
+                <h3>iptables 端口转发脚本</h3>
+                <p>这是一个利用 iptables 设置端口转发的便捷脚本，适用于需要进行流量转发的场景。当域名解析的地址发生变化时，它可以自动更新流量转发规则，特别适合 DDNS 域名。</p>
+                <p><strong>安装与使用：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/arloor/iptablesUtils/master/natcfg.sh)</code></pre>
+                </div>
             </div>
-        </div>
 
-        <!-- ========== AWS 联系地址, 税务 (AU), IAM 用户 - 放在前面 ========== -->
-        <div id="aws-contact-update" class="script-content">
-            <h3>AWS CLI - 自动更新账户联系地址</h3>
-            <p>此脚本会自动获取您当前的 AWS 账户联系信息，然后仅将 <strong>国家修改为美国 (US)</strong>，<strong>州修改为加利福尼亚 (CA)</strong>，以及<strong>邮政编码修改为 90000</strong>。所有其他信息（如姓名、地址第一行、城市和电话号码）将保持不变。</p>
-            <p><strong>重要：</strong>执行此脚本的环境必须已安装 <code>aws-cli</code> 和 <code>jq</code> (一个命令行JSON处理器)。</p>
-            <p><strong>执行命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-red">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/update_aws_address_partial.sh | bash</code></pre>
+            <div id="aws-lightsail-nv-new-ubuntu-socks5-8888-all-open" class="script-content">
+                <h3>AWS EC2 NV 区域：创建实例</h3>
+                
+                <h4>1. 创建 Nano Ubuntu 机器并配置 Socks5</h4>
+                <p>此脚本可在 AWS EC2 的 <code>us-east-1</code> (NV 区域) 区域创建一个 <code>nano</code> 类型的 Ubuntu 机器，并自动配置 Socks5 代理（端口 <code>8888</code>，账号/密码均为 <code>8888</code>），同时开放该实例的所有端口。完成后会列出新实例的 IP 地址。</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/create_ec2_instance_nv_new_ubuntu_socks5_8888_all_open_list.sh | bash</code></pre>
+                </div>
+                
+                <h4>2. 创建 t2.micro Ubuntu 机器并配置 3x-ui</h4>
+                <p>此脚本可在 AWS EC2 的 <code>us-east-1</code> (NV 区域) 区域创建一个 <code>t2.micro</code> 类型的 Ubuntu 机器，并自动配置 3x-ui 面板，同时开放该实例的所有端口。完成后会列出新实例的 IP 地址。</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/create_ec2_instance_nv_t2micro_ubuntu_3xui_all_open_list.sh | bash</code></pre>
+                </div>
             </div>
-        </div>
 
-        <div id="aws-tax-au" class="script-content">
-            <h3>AWS CLI - 更新税务信息 (澳大利亚)</h3>
-            <p>此脚本用于一键更新 AWS 账户的税务信息为指定的澳大利亚商业信息。脚本会先删除旧的税务信息，然后添加新的配置。</p>
-            <p><strong>执行命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-green">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/tax-au.sh | bash</code></pre>
+            <div id="aws-org" class="script-content">
+                <h3>AWS Organizations - 创建新账户</h3>
+                <p>此脚本用于在您的 AWS Organization 中创建一个全新的子账户。</p>
+                <p><strong>使用方法：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -sL https://hosting.sunke.info/awsorgcreateuser.sh | bash -s -- &lt;邮箱地址&gt;</code></pre>
+                </div>
+                <p><strong>示例：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -sL https://hosting.sunke.info/awsorgcreateuser.sh | bash -s -- xx@xx.xx</code></pre>
+                </div>
             </div>
-        </div>
 
-        <div id="aws-iam" class="script-content">
-            <h3>AWS CLI - 添加 IAM 用户</h3>
-            <p>通过此脚本可以快速在您的 AWS 账户中创建一个新的 IAM 用户。</p>
-            <p><strong>使用方法：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/awsaimadduser.sh | bash -s -- &lt;用户名&gt; &lt;密码&gt;</code></pre>
+            <div id="aws-org-switch-role" class="script-content">
+                <h3>从管理账户切换角色</h3>
+                <p>AWS Organizations 会在新创建的成员账户中自动创建一个名为 <code>OrganizationAccountAccessRole</code> 的 IAM 角色。这个角色拥有对该成员账户的完全管理权限。您可以通过管理账户中拥有相应权限的 IAM 用户来代入（Switch Role）这个角色，从而访问新账户。</p>
+                <p><strong>操作步骤：</strong></p>
+                <ol>
+                    <li>以 IAM 用户的身份登录您的 AWS 管理账户（主账户）。<strong>请注意，您不能使用根用户身份来切换角色。</strong></li>
+                    <li>确保您登录的 IAM 用户拥有代入角色的权限 (<code>sts:AssumeRole</code>)。</li>
+                    <li>在 AWS 管理控制台的右上角，点击您的用户名，然后在下拉菜单中选择“切换角色”（Switch Role）。</li>
+                    <li>在切换角色的页面，填写以下信息：
+                        <ul>
+                            <li><strong>账户（Account）:</strong> 输入您新创建的成员账户的 12 位 ID。</li>
+                            <li><strong>角色（Role）:</strong> 输入 <code>OrganizationAccountAccessRole</code>。如果您在创建账户时自定义了角色名称，请输入您自定义的名称。</li>
+                            <li><strong>显示名称（Display Name）:</strong> 输入一个方便您识别的名称，它会显示在控制台的右上角。</li>
+                        </ul>
+                    </li>
+                    <li>点击“切换角色”（Switch Role）。</li>
+                    <li>成功后，您将被重定向到新成员账户的控制台。</li>
+                </ol>
             </div>
-            <p><strong>示例：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/awsaimadduser.sh | bash -s -- user Pass123@</code></pre>
-            </div>
-        </div>
 
-        <div id="aws-iam-opus" class="script-content">
-            <h3>AWS CLI - 创建 Claude Opus IAM 策略和用户</h3>
-            <p>此脚本用于创建两个 IAM 策略和用户，分别用于访问 Claude Opus 4.5 和 4.6 模型。</p>
-            <p><strong>功能说明：</strong></p>
-            <ul>
-                <li>创建 IAM 策略 <code>41opus</code>，允许调用 Claude Opus 4.1 模型</li>
-                <li>创建 IAM 策略 <code>45opus</code>，允许调用 Claude Opus 4.5 模型</li>
-                <li>创建 IAM 策略 <code>46opus</code>，允许调用 Claude Opus 4.6 模型</li>
-                <li>创建 IAM 用户 <code>41opus</code> 并附加对应策略</li>
-                <li>创建 IAM 用户 <code>45opus</code> 并附加对应策略</li>
-                <li>创建 IAM 用户 <code>46opus</code> 并附加对应策略</li>
-            </ul>
-            <p><strong>执行命令（AWS CloudShell）：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+            <div id="aws-ec2-quota" class="script-content">
+                <h3>AWS CLI - 检查 EC2 vCPU 配额</h3>
+                <p>此脚本用于快速查询您 AWS 账户中 <strong>us-east-1</strong> 区域的“按需标准实例”的 vCPU 配额。它会直接返回一个易于阅读的结果。</p>
+                <p><strong>执行命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/ec2quotas.sh | bash</code></pre>
+                </div>
+            </div>
+
+            <div id="aws-lightsail-firewall" class="script-content">
+                <h3>AWS CLI - 开放所有 Lightsail 实例端口</h3>
+                <p>此脚本会自动查找您账户中所有的 Lightsail 实例，并将其防火墙规则修改为对所有 IPv4 和 IPv6 地址开放全部 TCP 和 UDP 端口（0-65535）。</p>
+                <p style="color: #c0392b;"><strong><span style="font-size: 1.1em;">⚠️ 重要安全警告：</span></strong>执行此脚本会移除所有现有的防火墙规则，并将您的所有 Lightsail 实例完全暴露在公共互联网上，这存在极大的安全风险。请仅在您完全了解并接受相关风险的情况下使用。</p>
+                <p><strong>执行命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/lightsailportopen.sh | bash</code></pre>
+                </div>
+            </div>
+
+            <!-- ========== AWS 联系地址, 税务 (AU), IAM 用户 ========== -->
+            <div id="aws-contact-update" class="script-content">
+                <h3>AWS CLI - 自动更新账户联系地址</h3>
+                <p>此脚本会自动获取您当前的 AWS 账户联系信息，然后仅将 <strong>国家修改为美国 (US)</strong>，<strong>州修改为加利福尼亚 (CA)</strong>，以及<strong>邮政编码修改为 90000</strong>。所有其他信息（如姓名、地址第一行、城市和电话号码）将保持不变。</p>
+                <p><strong>重要：</strong>执行此脚本的环境必须已安装 <code>aws-cli</code> 和 <code>jq</code> (一个命令行JSON处理器)。</p>
+                <p><strong>执行命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-red">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/update_aws_address_partial.sh | bash</code></pre>
+                </div>
+            </div>
+
+            <div id="aws-tax-au" class="script-content">
+                <h3>AWS CLI - 更新税务信息 (澳大利亚)</h3>
+                <p>此脚本用于一键更新 AWS 账户的税务信息为指定的澳大利亚商业信息。脚本会先删除旧的税务信息，然后添加新的配置。</p>
+                <p><strong>执行命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-green">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/tax-au.sh | bash</code></pre>
+                </div>
+            </div>
+
+            <div id="aws-iam" class="script-content">
+                <h3>AWS CLI - 添加 IAM 用户</h3>
+                <p>通过此脚本可以快速在您的 AWS 账户中创建一个新的 IAM 用户。</p>
+                <p><strong>使用方法：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/awsaimadduser.sh | bash -s -- &lt;用户名&gt; &lt;密码&gt;</code></pre>
+                </div>
+                <p><strong>示例：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/awsaimadduser.sh | bash -s -- user Pass123@</code></pre>
+                </div>
+            </div>
+
+            <div id="aws-iam-opus" class="script-content">
+                <h3>AWS CLI - 创建 Claude Opus IAM 策略和用户</h3>
+                <p>此脚本用于创建两个 IAM 策略和用户，分别用于访问 Claude Opus 4.5 和 4.6 模型。</p>
+                <p><strong>功能说明：</strong></p>
+                <ul>
+                    <li>创建 IAM 策略 <code>41opus</code>，允许调用 Claude Opus 4.1 模型</li>
+                    <li>创建 IAM 策略 <code>45opus</code>，允许调用 Claude Opus 4.5 模型</li>
+                    <li>创建 IAM 策略 <code>46opus</code>，允许调用 Claude Opus 4.6 模型</li>
+                    <li>创建 IAM 用户 <code>41opus</code> 并附加对应策略</li>
+                    <li>创建 IAM 用户 <code>45opus</code> 并附加对应策略</li>
+                    <li>创建 IAM 用户 <code>46opus</code> 并附加对应策略</li>
+                </ul>
+                <p><strong>执行命令（AWS CloudShell）：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
 aws iam create-policy --policy-name 41opus --policy-document '{"Version":"2012-10-17","Statement":[{"Sid":"RestrictToClaudeOpus41Only","Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:InvokeModelWithResponseStream"],"Resource":["arn:aws:bedrock:*::foundation-model/anthropic.claude-opus-4-1-20250805-v1:0","arn:aws:bedrock:*:*:inference-profile/*anthropic.claude-opus-4-1-20250805-v1:0"]}]}'
 
@@ -619,21 +672,21 @@ aws iam attach-user-policy --user-name 45opus --policy-arn arn:aws:iam::${ACCOUN
 
 aws iam create-user --user-name 46opus
 aws iam attach-user-policy --user-name 46opus --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/46opus</code></pre>
-            </div>
+                </div>
 
-            <h4>创建 Claude Sonnet 4.6 IAM 策略和用户</h4>
-            <p>此脚本用于创建 IAM 策略和用户，用于访问 Claude Sonnet 4.6 模型。</p>
-            <p><strong>功能说明：</strong></p>
-            <ul>
-                <li>创建 IAM 策略 <code>sonnet46</code>，允许调用 Claude Sonnet 4.6 模型</li>
-                <li>创建 IAM 用户 <code>sonnet46</code> 并附加对应策略</li>
-                <li>支持直接访问和推理配置文件访问</li>
-                <li>支持 AWS Marketplace 订阅管理</li>
-            </ul>
-            <p><strong>执行命令（AWS CloudShell）：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+                <h4>创建 Claude Sonnet 4.6 IAM 策略和用户</h4>
+                <p>此脚本用于创建 IAM 策略和用户，用于访问 Claude Sonnet 4.6 模型。</p>
+                <p><strong>功能说明：</strong></p>
+                <ul>
+                    <li>创建 IAM 策略 <code>sonnet46</code>，允许调用 Claude Sonnet 4.6 模型</li>
+                    <li>创建 IAM 用户 <code>sonnet46</code> 并附加对应策略</li>
+                    <li>支持直接访问和推理配置文件访问</li>
+                    <li>支持 AWS Marketplace 订阅管理</li>
+                </ul>
+                <p><strong>执行命令（AWS CloudShell）：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 
 aws iam create-policy --policy-name sonnet46 --policy-document '{
     "Version": "2012-10-17",
@@ -709,58 +762,57 @@ aws iam create-policy --policy-name sonnet46 --policy-document '{
 
 aws iam create-user --user-name sonnet46
 aws iam attach-user-policy --user-name sonnet46 --policy-arn arn:aws:iam::${ACCOUNT_ID}:policy/sonnet46</code></pre>
+                </div>
             </div>
-        </div>
-        <!-- ========== AWS 联系地址, 税务 (AU), IAM 用户 - 结束 ========== -->
 
-        <div id="aws-tax-nepal" class="script-content">
-            <h3>AWS CLI - 更新税务信息 (尼泊尔)</h3>
-            <p>此脚本用于一键更新 AWS 账户的税务信息为指定的尼泊尔个人信息，并会自动生成一个随机的税务登记号。</p>
-            <p><strong>执行命令：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-green">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/tax-nepal.sh | bash</code></pre>
+            <div id="aws-tax-nepal" class="script-content">
+                <h3>AWS CLI - 更新税务信息 (尼泊尔)</h3>
+                <p>此脚本用于一键更新 AWS 账户的税务信息为指定的尼泊尔个人信息，并会自动生成一个随机的税务登记号。</p>
+                <p><strong>执行命令：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-green">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/tax-nepal.sh | bash</code></pre>
+                </div>
             </div>
-        </div>
 
-        <div id="aws-ec2-ip-refresh" class="script-content">
-            <h3>AWS CLI - 刷新 EC2 实例 IP 地址</h3>
-            <p>此脚本用于为指定的 EC2 实例关联一个新的弹性 IP 地址。执行前，请确保您已有一个可用的弹性 IP 地址。</p>
-            <p><strong>使用方法：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/newipfresh.sh | bash -s -- &lt;region&gt; &lt;ip-address&gt; &lt;instance-id&gt;</code></pre>
+            <div id="aws-ec2-ip-refresh" class="script-content">
+                <h3>AWS CLI - 刷新 EC2 实例 IP 地址</h3>
+                <p>此脚本用于为指定的 EC2 实例关联一个新的弹性 IP 地址。执行前，请确保您已有一个可用的弹性 IP 地址。</p>
+                <p><strong>使用方法：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/newipfresh.sh | bash -s -- &lt;region&gt; &lt;ip-address&gt; &lt;instance-id&gt;</code></pre>
+                </div>
+                <p><strong>参数说明：</strong></p>
+                <ul>
+                    <li><code>&lt;region&gt;</code>: 目标 EC2 实例所在的 AWS 区域，例如 <code>us-east-2</code>。</li>
+                    <li><code>&lt;ip-address&gt;</code>: 您希望关联到实例的新的弹性 IP 地址。</li>
+                    <li><code>&lt;instance-id&gt;</code>: 目标 EC2 实例的 ID，例如 <code>i-094ccfdca8be8c80f</code>。</li>
+                </ul>
+                <p><strong>示例：</strong></p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>curl -sS https://hosting.sunke.info/newipfresh.sh | bash -s -- us-east-2 3.149.176.94 i-094ccfdca8be8c80f</code></pre>
+                </div>
             </div>
-            <p><strong>参数说明：</strong></p>
-            <ul>
-                <li><code>&lt;region&gt;</code>: 目标 EC2 实例所在的 AWS 区域，例如 <code>us-east-2</code>。</li>
-                <li><code>&lt;ip-address&gt;</code>: 您希望关联到实例的新的弹性 IP 地址。</li>
-                <li><code>&lt;instance-id&gt;</code>: 目标 EC2 实例的 ID，例如 <code>i-094ccfdca8be8c80f</code>。</li>
-            </ul>
-            <p><strong>示例：</strong></p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>curl -sS https://hosting.sunke.info/newipfresh.sh | bash -s -- us-east-2 3.149.176.94 i-094ccfdca8be8c80f</code></pre>
-            </div>
-        </div>
-        
-        <!-- 新增 Powershell 初始化脚本项目 -->
-        <div id="windows-init-powershell" class="script-content">
-            <h3>Windows 初始化脚本 (PowerShell)</h3>
-            <p>此 PowerShell 脚本用于快速完成 Windows 系统的初始化配置。</p>
-            <p><strong>脚本功能：</strong></p>
-            <ul>
-                <li><strong>创建用户：</strong> 添加 <code>user</code> 和 <code>sunke</code> 两个用户，密码均为 <code>Pass123@</code>，并将它们添加到管理员组。</li>
-                <li><strong>密码策略：</strong> 为 <code>user</code>、<code>sunke</code> 和 <code>Administrator</code> 用户设置密码永不过期。</li>
-                <li><strong>防火墙规则：</strong> 为 TCP 端口 80、2200、33899、65531、1112、1114、65432、65532、65533 和 8011 开放入站和出站规则。</li>
-                <li><strong>软件安装：</strong> 自动下载并静默安装最新版本的火狐（Firefox）浏览器。</li>
-            </ul>
             
-            <p><strong>执行命令：</strong></p>
-            <!-- === 严格保留原始文本，使用 code-block-wrapper，移除复制代码按钮 === -->
-            <div> 
-                <pre class="purple-text-code">
-                <code>
+            <!-- 新增 Powershell 初始化脚本项目 -->
+            <div id="windows-init-powershell" class="script-content">
+                <h3>Windows 初始化脚本 (PowerShell)</h3>
+                <p>此 PowerShell 脚本用于快速完成 Windows 系统的初始化配置。</p>
+                <p><strong>脚本功能：</strong></p>
+                <ul>
+                    <li><strong>创建用户：</strong> 添加 <code>user</code> 和 <code>sunke</code> 两个用户，密码均为 <code>Pass123@</code>，并将它们添加到管理员组。</li>
+                    <li><strong>密码策略：</strong> 为 <code>user</code>、<code>sunke</code> 和 <code>Administrator</code> 用户设置密码永不过期。</li>
+                    <li><strong>防火墙规则：</strong> 为 TCP 端口 80、2200、33899、65531、1112、1114、65432、65532、65533 和 8011 开放入站和出站规则。</li>
+                    <li><strong>软件安装：</strong> 自动下载并静默安装最新版本的火狐（Firefox）浏览器。</li>
+                </ul>
+                
+                <p><strong>执行命令：</strong></p>
+                <!-- === 严格保留原始文本，使用 purple-text-code，移除复制代码按钮 === -->
+                <div> 
+                    <pre class="purple-text-code">
+                    <code>
 &lt;powershell&gt;
 net user user Pass123@789 /add
 net localgroup administrators user /add
@@ -784,89 +836,90 @@ Remove-Item -Path $destinationPath -Force
 &lt;powershellArguments&gt;-ExecutionPolicy Unrestricted -NoProfile -NonInteractive&lt;/powershellArguments&gt;
 </code>
 </pre>
-            </div>
-            <!-- === 严格保留原始文本结束 === -->
-        </div>
-
-        <!-- EC2 配额监控软件 -->
-        <div id="ec2-quota-monitor" class="script-content">
-            <h3>EC2 配额监控软件</h3>
-            <p>这是一款基于 Python + Flask 的 AWS EC2 vCPU 配额监控工具，支持多账号批量监控，可实时查看各区域的配额使用情况。</p>
-
-            <h4>方式一：Ubuntu / Linux 一键安装（推荐）</h4>
-            <p>在 Ubuntu / Linux 系统上，执行以下命令即可自动下载并完成安装：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-green">复制代码</button>
-                <pre><code>sudo apt update && sudo apt install -y wget unzip && wget https://hosting.sunke.info/ec2-quota-monitor-linux.zip && unzip ec2-quota-monitor-linux.zip && chmod +x install.sh && sudo ./install.sh</code></pre>
+                </div>
+                <!-- === 严格保留原始文本结束 === -->
             </div>
 
-            <h4>方式二：Windows 手动安装</h4>
+            <!-- EC2 配额监控软件 -->
+            <div id="ec2-quota-monitor" class="script-content">
+                <h3>EC2 配额监控软件</h3>
+                <p>这是一款基于 Python + Flask 的 AWS EC2 vCPU 配额监控工具，支持多账号批量监控，可实时查看各区域的配额使用情况。</p>
 
-            <h5>第一步：下载软件</h5>
-            <p><strong>软件下载地址：</strong></p>
-            <p><a href="https://hosting.sunke.info/ec2-quota-monitor.zip" target="_blank">https://hosting.sunke.info/ec2-quota-monitor.zip</a></p>
+                <h4>方式一：Ubuntu / Linux 一键安装（推荐）</h4>
+                <p>在 Ubuntu / Linux 系统上，执行以下命令即可自动下载并完成安装：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-green">复制代码</button>
+                    <pre><code>sudo apt update && sudo apt install -y wget unzip && wget https://hosting.sunke.info/ec2-quota-monitor-linux.zip && unzip ec2-quota-monitor-linux.zip && chmod +x install.sh && sudo ./install.sh</code></pre>
+                </div>
 
-            <h5>第二步：安装 Python</h5>
-            <p>请先确保系统已安装 Python 3，可从 <a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a> 下载安装。</p>
+                <h4>方式二：Windows 手动安装</h4>
 
-            <h5>第三步：安装必要依赖</h5>
-            <p>解压软件后，在软件目录中执行以下命令安装所需 Python 包：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>pip install "flask==3.0.0" "apscheduler==3.10.4" "boto3==1.34.0" "cryptography==41.0.7" "python-dotenv==1.0.0" "pingram>=0.1.0"</code></pre>
+                <h5>第一步：下载软件</h5>
+                <p><strong>软件下载地址：</strong></p>
+                <p><a href="https://hosting.sunke.info/ec2-quota-monitor.zip" target="_blank">https://hosting.sunke.info/ec2-quota-monitor.zip</a></p>
+
+                <h5>第二步：安装 Python</h5>
+                <p>请先确保系统已安装 Python 3，可从 <a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a> 下载安装。</p>
+
+                <h5>第三步：安装必要依赖</h5>
+                <p>解压软件后，在软件目录中执行以下命令安装所需 Python 包：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>pip install "flask==3.0.0" "apscheduler==3.10.4" "boto3==1.34.0" "cryptography==41.0.7" "python-dotenv==1.0.0" "pingram>=0.1.0"</code></pre>
+                </div>
+
+                <p><strong>依赖说明：</strong></p>
+                <ul>
+                    <li><code>flask==3.0.0</code>：Web 框架，提供可视化界面</li>
+                    <li><code>apscheduler==3.10.4</code>：定时任务调度，用于定期刷新配额数据</li>
+                    <li><code>boto3==1.34.0</code>：AWS SDK，用于调用 AWS API 获取配额信息</li>
+                    <li><code>cryptography==41.0.7</code>：加密库，用于安全存储 AWS 密钥</li>
+                    <li><code>python-dotenv==1.0.0</code>：环境变量管理</li>
+                    <li><code>pingram>=0.1.0</code>：通知推送支持</li>
+                </ul>
             </div>
 
-            <p><strong>依赖说明：</strong></p>
-            <ul>
-                <li><code>flask==3.0.0</code>：Web 框架，提供可视化界面</li>
-                <li><code>apscheduler==3.10.4</code>：定时任务调度，用于定期刷新配额数据</li>
-                <li><code>boto3==1.34.0</code>：AWS SDK，用于调用 AWS API 获取配额信息</li>
-                <li><code>cryptography==41.0.7</code>：加密库，用于安全存储 AWS 密钥</li>
-                <li><code>python-dotenv==1.0.0</code>：环境变量管理</li>
-                <li><code>pingram>=0.1.0</code>：通知推送支持</li>
-            </ul>
-        </div>
-
-        <!-- Docker newapi 数据库导出 -->
-        <div id="docker-newapi-backup" class="script-content">
-            <h3>Docker 方式运行 NewAPI 的数据库导出</h3>
-            <p>本文档介绍如何将 Docker 方式运行的 NewAPI 的 PostgreSQL 数据库导出并通过 SFTP 传输到远程服务器。</p>
-            
-            <h4>第一步：安装 sshpass 工具</h4>
-            <p>在 Ubuntu/Debian 系统中，默认可能没有安装非交互式输入密码的工具，先运行以下命令安装：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn">复制代码</button>
-                <pre><code>apt-get update && apt-get install -y sshpass</code></pre>
-            </div>
-            
-            <h4>第二步：导出数据库并传输到远程服务器</h4>
-            <p>执行以下命令将 PostgreSQL 数据库导出并通过 SFTP 传输：</p>
-            <div class="code-block-wrapper">
-                <button class="copy-btn copy-btn-highlight">复制代码</button>
-                <pre><code>docker exec -i postgres pg_dumpall -U root > newapi_backup_real.sql && sshpass -p '123456789' sftp -P 2200 -o StrictHostKeyChecking=no abc@hk.sunke.info &lt;&lt;EOF
+            <!-- Docker newapi 数据库导出 -->
+            <div id="docker-newapi-backup" class="script-content">
+                <h3>Docker 方式运行 NewAPI 的数据库导出</h3>
+                <p>本文档介绍如何将 Docker 方式运行的 NewAPI 的 PostgreSQL 数据库导出并通过 SFTP 传输到远程服务器。</p>
+                
+                <h4>第一步：安装 sshpass 工具</h4>
+                <p>在 Ubuntu/Debian 系统中，默认可能没有安装非交互式输入密码的工具，先运行以下命令安装：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn">复制代码</button>
+                    <pre><code>apt-get update && apt-get install -y sshpass</code></pre>
+                </div>
+                
+                <h4>第二步：导出数据库并传输到远程服务器</h4>
+                <p>执行以下命令将 PostgreSQL 数据库导出并通过 SFTP 传输：</p>
+                <div class="code-block-wrapper">
+                    <button class="copy-btn copy-btn-highlight">复制代码</button>
+                    <pre><code>docker exec -i postgres pg_dumpall -U root > newapi_backup_real.sql && sshpass -p '123456789' sftp -P 2200 -o StrictHostKeyChecking=no abc@hk.sunke.info &lt;&lt;EOF
 put newapi_backup_real.sql
 quit
 EOF</code></pre>
+                </div>
+                
+                <p><strong>命令说明：</strong></p>
+                <ul>
+                    <li><code>docker exec -i postgres pg_dumpall -U root</code>：在名为 <code>postgres</code> 的 Docker 容器中执行数据库导出，用户名为 <code>root</code></li>
+                    <li><code>> newapi_backup_real.sql</code>：将导出的数据保存到本地文件</li>
+                    <li><code>sshpass -p '123456789'</code>：使用密码 <code>123456789</code> 进行非交互式认证</li>
+                    <li><code>sftp -P 2200</code>：通过端口 <code>2200</code> 连接 SFTP 服务器</li>
+                    <li><code>-o StrictHostKeyChecking=no</code>：跳过主机密钥验证（首次连接时需要）</li>
+                    <li><code>abc@hk.sunke.info</code>：远程服务器的用户名和地址</li>
+                    <li><code>put newapi_backup_real.sql</code>：上传备份文件</li>
+                </ul>
+                
+                <p><strong>⚠️ 注意事项：</strong></p>
+                <ul>
+                    <li>请根据实际情况修改数据库容器名称、用户名、密码和远程服务器信息</li>
+                    <li>建议将备份文件存储到安全的位置</li>
+                    <li>可以结合 crontab 设置定时自动备份</li>
+                </ul>
             </div>
-            
-            <p><strong>命令说明：</strong></p>
-            <ul>
-                <li><code>docker exec -i postgres pg_dumpall -U root</code>：在名为 <code>postgres</code> 的 Docker 容器中执行数据库导出，用户名为 <code>root</code></li>
-                <li><code>> newapi_backup_real.sql</code>：将导出的数据保存到本地文件</li>
-                <li><code>sshpass -p '123456789'</code>：使用密码 <code>123456789</code> 进行非交互式认证</li>
-                <li><code>sftp -P 2200</code>：通过端口 <code>2200</code> 连接 SFTP 服务器</li>
-                <li><code>-o StrictHostKeyChecking=no</code>：跳过主机密钥验证（首次连接时需要）</li>
-                <li><code>abc@hk.sunke.info</code>：远程服务器的用户名和地址</li>
-                <li><code>put newapi_backup_real.sql</code>：上传备份文件</li>
-            </ul>
-            
-            <p><strong>⚠️ 注意事项：</strong></p>
-            <ul>
-                <li>请根据实际情况修改数据库容器名称、用户名、密码和远程服务器信息</li>
-                <li>建议将备份文件存储到安全的位置</li>
-                <li>可以结合 crontab 设置定时自动备份</li>
-            </ul>
-        </div>
+        </main>
     </div>
 
     <script>
@@ -876,15 +929,13 @@ EOF</code></pre>
         allCopyButtons.forEach(button => {
             button.addEventListener('click', (event) => {
                 const buttonElement = event.currentTarget;
-                // Traverse up to the parent element that contains both the button and the code block.
-                // This is typically the div with class "code-block-wrapper".
                 const codeBlockWrapper = buttonElement.closest('.code-block-wrapper'); 
                 
                 if (codeBlockWrapper) {
-                    const preElement = codeBlockWrapper.querySelector('pre'); // Find the <pre> tag within the wrapper
+                    const preElement = codeBlockWrapper.querySelector('pre');
 
                     if (preElement) {
-                        let codeText = preElement.innerText; // Use innerText to get the visible text content
+                        let codeText = preElement.innerText;
 
                         navigator.clipboard.writeText(codeText).then(() => {
                             const originalText = buttonElement.innerText;
@@ -912,18 +963,15 @@ EOF</code></pre>
         const allScriptContentBlocks = document.querySelectorAll('.script-content'); 
 
         function showDetail(detailId) {
-            // Hide all script content blocks first
             allScriptContentBlocks.forEach(block => {
                 block.style.display = 'none';
             });
 
-            // Show the target detail block
             const targetDetail = document.getElementById(detailId);
             if (targetDetail) {
                 targetDetail.style.display = 'block';
             }
 
-            // Update active state for header columns (individual titles)
             headerColumns.forEach(column => {
                 if (column.getAttribute('data-target') === detailId) {
                     column.classList.add('active');
@@ -933,16 +981,10 @@ EOF</code></pre>
             });
         }
 
-        // --- Event Listeners ---
-
-        // Initialize the page: show the first detail item and activate its header column
-        // Make sure the initial detail ID exists and corresponds to one of the script-content IDs.
-        // If 'aws-contact-update' is the desired initial view, ensure it has a corresponding 'script-content' div.
-        // If 'windows-init-powershell' should be default, change initialDetailId.
+        // 默认显示项
         const initialDetailId = 'ubuntu-debian-config'; 
         showDetail(initialDetailId);
 
-        // Listener for header columns (individual titles)
         headerColumns.forEach(column => {
             column.addEventListener('click', (event) => {
                 const targetDetailId = column.getAttribute('data-target');
