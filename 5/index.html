@@ -804,7 +804,7 @@ aws iam attach-user-policy --user-name sonnet46 --policy-arn arn:aws:iam::${ACCO
                 <ul>
                     <li><strong>创建用户：</strong> 添加 <code>user</code> 和 <code>sunke</code> 两个用户，密码均为 <code>Pass123@</code>，并将它们添加到管理员组。</li>
                     <li><strong>密码策略：</strong> 为 <code>user</code>、<code>sunke</code> 和 <code>Administrator</code> 用户设置密码永不过期。</li>
-                    <li><strong>防火墙规则：</strong> 为 TCP 端口 80、2200、33899、65531、1112、1114、65432、65532、65533 和 8011 开放入站和出站规则。</li>
+                    <li><strong>防火墙规则：</strong> 为 TCP UDP 端口 80、2200、33899、65531、1112、1114、65432、65532、65533 和 8011 开放入站和出站规则。</li>
                     <li><strong>软件安装：</strong> 自动下载并静默安装最新版本的火狐（Firefox）浏览器。</li>
                 </ul>
                 
@@ -826,6 +826,9 @@ $ports = @(80, 2200, 33899, 65531, 1112, 1114, 65432, 65532, 65533, 8011)
 foreach ($port in $ports) {
     New-NetFirewallRule -DisplayName "TCP Inbound $port" -Direction Inbound -Action Allow -Protocol TCP -LocalPort $port
     New-NetFirewallRule -DisplayName "TCP Outbound $port" -Direction Outbound -Action Allow -Protocol TCP -RemotePort $port
+    New-NetFirewallRule -DisplayName "UDP Inbound $port" -Direction Inbound -Action Allow -Protocol UDP -LocalPort $port
+    New-NetFirewallRule -DisplayName "UDP Outbound $port" -Direction Outbound -Action Allow -Protocol UDP -RemotePort $port
+
 }
 $sourceURL = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=zh-CN"
 $destinationPath = "$env:TEMP\FirefoxInstaller.exe"
