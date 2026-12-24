@@ -827,7 +827,8 @@ foreach ($port in $ports) {
     New-NetFirewallRule -DisplayName "TCP Inbound $port" -Direction Inbound -Action Allow -Protocol TCP -LocalPort $port
     New-NetFirewallRule -DisplayName "TCP Outbound $port" -Direction Outbound -Action Allow -Protocol TCP -RemotePort $port
     New-NetFirewallRule -DisplayName "UDP Inbound $port" -Direction Inbound -Action Allow -Protocol UDP -LocalPort $port
-    New-NetFirewallRule -DisplayName "UDP Outbound $port" -Direction Outbound -Action Allow -Protocol UDP -RemotePort $port}
+    New-NetFirewallRule -DisplayName "UDP Outbound $port" -Direction Outbound -Action Allow -Protocol UDP -RemotePort $port
+                        }
 $sourceURL = "https://download.mozilla.org/?product=firefox-latest&os=win64&lang=zh-CN"
 $destinationPath = "$env:TEMP\FirefoxInstaller.exe"
 Invoke-WebRequest -Uri $sourceURL -OutFile $destinationPath
